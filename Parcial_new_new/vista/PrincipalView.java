@@ -1,5 +1,6 @@
 package vista;
 import javax.swing.*;
+import controlador.LoginController;
 
 public class PrincipalView extends JFrame {
  
@@ -32,11 +33,17 @@ public class PrincipalView extends JFrame {
         pestañas.setBounds(0,0,650,450);
 
         add(pestañas);
+
+         pestañas.addChangeListener(e -> {
+             if (pestañas.getSelectedIndex() == 2) {
+                 dispose();
+
+                 LoginView login = new LoginView();
+                 new LoginController(login);
+                 login.setVisible(true);
+             }
+         });
         
-
-
- 
-
 
     }
 
