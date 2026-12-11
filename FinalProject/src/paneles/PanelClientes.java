@@ -1,70 +1,127 @@
 package paneles;
+
 import javax.swing.*;
-public class PanelClientes extends JPanel{
-    
-     public JLabel lblTitulo;
-     public JTextField txtNombre;
-     public JTextField txtApellido;
-     public JTextField txtCedula;
-     public JRadioButton rdbEfectivo;
-     public JRadioButton rdbTarjeta;
 
-    public PanelClientes(){
-    setLayout(null);
+public class PanelClientes extends JPanel {
 
-    lblTitulo = new JLabel("Proceso de Compra");
-    lblTitulo.setBounds(250,20,150,30);
-    add(lblTitulo);
+    public JLabel lblTitulo;
+    public JTextField txtNombre;
+    public JTextField txtApellido;
+    public JTextField txtCedula;
+    public JRadioButton rdbDebito;
+    public JRadioButton rdbCredito;
+    public JSpinner spnCantidad;
+    public JButton btnValidarDatos;
+    public JButton btnRegistrarCompra;
+    private JTextArea areaCompras;
+    private final JComboBox<String> comboConciertos;
 
-    JLabel lblNombreC = new JLabel("Nombre: ");
-    lblNombreC.setBounds(20,55,150,30);
-    add(lblNombreC);
+    public PanelClientes() {
+        setLayout(null);
 
-    txtNombre = new JTextField();
-    txtNombre.setBounds(75,55,250,30);
-    add(txtNombre);
+        lblTitulo = new JLabel("Proceso de Compra");
+        lblTitulo.setBounds(250, 20, 150, 30);
+        add(lblTitulo);
 
-    
-    JLabel lblApellidoC = new JLabel("Apellido: ");
-    lblApellidoC.setBounds(20,105,250,30);
-    add(lblApellidoC); 
+        JLabel lblNombreC = new JLabel("Nombre: ");
+        lblNombreC.setBounds(20, 55, 150, 30);
+        add(lblNombreC);
 
-    txtApellido = new JTextField();
-    txtApellido.setBounds(75,105,250,30);
-    add(txtApellido);
+        txtNombre = new JTextField();
+        txtNombre.setBounds(75, 55, 250, 30);
+        add(txtNombre);
 
-    JLabel lblCedula = new JLabel("Cedúla: ");
-    lblCedula.setBounds(20,155,250,30);
-    add(lblCedula);
+        JLabel lblApellidoC = new JLabel("Apellido: ");
+        lblApellidoC.setBounds(20, 105, 250, 30);
+        add(lblApellidoC);
 
-    txtCedula = new JTextField();
-    txtCedula.setBounds(75,155,250,30);
-    add(txtCedula);
+        txtApellido = new JTextField();
+        txtApellido.setBounds(75, 105, 250, 30);
+        add(txtApellido);
 
-    JLabel lblPago = new JLabel("Forma de pago:");
-    lblPago.setBounds(20,205,150,30);
-    add(lblPago);
+        JLabel lblCedula = new JLabel("Cedúla: ");
+        lblCedula.setBounds(20, 155, 250, 30);
+        add(lblCedula);
 
-    rdbEfectivo = new JRadioButton("Efectivo");
-    rdbEfectivo.setBounds(150,205,100,30);
-    add(rdbEfectivo);
+        txtCedula = new JTextField();
+        txtCedula.setBounds(75, 155, 250, 30);
+        add(txtCedula);
 
-    rdbTarjeta = new JRadioButton("Tarjeta");
-    rdbTarjeta.setBounds(250,205,100,30);
-    add(rdbTarjeta);
+        JLabel lblConcierto = new JLabel("Concierto:");
+        lblConcierto.setBounds(20, 205, 80, 30);
+        add(lblConcierto);
 
-    ButtonGroup grupoPago = new ButtonGroup();
-    grupoPago.add(rdbEfectivo);
-    grupoPago.add(rdbTarjeta);
-    rdbEfectivo.setSelected(true);
+        comboConciertos = new JComboBox<>();
+        comboConciertos.setBounds(105, 205, 270, 30);
+        add(comboConciertos);
 
+        JLabel lblCantidad = new JLabel("Boletas:");
+        lblCantidad.setBounds(20, 245, 75, 30);
+        add(lblCantidad);
+
+        spnCantidad = new JSpinner(new SpinnerNumberModel(1, 1, 3, 1));
+        spnCantidad.setBounds(105, 245, 60, 30);
+        add(spnCantidad);
+
+        btnValidarDatos = new JButton("Validar datos");
+        btnValidarDatos.setBounds(185, 245, 155, 30);
+        add(btnValidarDatos);
+
+        rdbDebito = new JRadioButton("Débito");
+        rdbDebito.setBounds(20, 285, 90, 30);
+        add(rdbDebito);
+
+        rdbCredito = new JRadioButton("Crédito");
+        rdbCredito.setBounds(115, 285, 90, 30);
+        add(rdbCredito);
+
+        ButtonGroup grupoPago = new ButtonGroup();
+        grupoPago.add(rdbDebito);
+        grupoPago.add(rdbCredito);
+
+        btnRegistrarCompra = new JButton("Registrar compra");
+        btnRegistrarCompra.setBounds(20, 325, 180, 30);
+        add(btnRegistrarCompra);
+
+        JLabel lblCompras = new JLabel("Compras registradas");
+        lblCompras.setBounds(395, 55, 215, 30);
+        add(lblCompras);
+
+        areaCompras = new JTextArea();
+        areaCompras.setEditable(false);
+        areaCompras.setLineWrap(true);
+        areaCompras.setWrapStyleWord(true);
+
+        JScrollPane scrollCompras = new JScrollPane(areaCompras);
+        scrollCompras.setBounds(395, 90, 225, 265);
+        add(scrollCompras);
+
+        habilitarPago(false);
+    }
+
+    public JComboBox<String> getComboConciertos() {
+        return comboConciertos;
     }
 
     public String getFormaPago() {
-        if (rdbTarjeta.isSelected()) {
-            return "Tarjeta";
+        if (rdbDebito.isSelected()) {
+            return "Débito";
         }
-        return "Efectivo";
+        if (rdbCredito.isSelected()) {
+            return "Crédito";
+        }
+        return null;
+    }
+
+    public void habilitarPago(boolean habilitado) {
+        rdbDebito.setEnabled(habilitado);
+        rdbCredito.setEnabled(habilitado);
+        btnRegistrarCompra.setEnabled(habilitado);
+    }
+
+    public void mostrarCompras(String texto) {
+        areaCompras.setText(texto);
+        areaCompras.setCaretPosition(areaCompras.getDocument().getLength());
     }
 
 }
